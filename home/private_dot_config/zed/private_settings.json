@@ -30,6 +30,7 @@
   "theme": "GitHub Dark Default",
   "selection_highlight": true,
   "wrap_guides": [120],
+  "reveal_if_open": true,
   "theme_overrides": {
     "GitHub Dark Default": {
       "players": [
