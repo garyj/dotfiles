@@ -9,7 +9,7 @@ New third-party apt repos go in `home/.chezmoiscripts/linux/personal/` as
 `run_onchange_before_install-<name>.sh.tmpl`. Use the `add-apt-repo` helper
 (`home/.chezmoitemplates/add-apt-repo`) via `{{ template "add-apt-repo" . }}`
 — it handles keyring + sources atomically at the correct 0644 mode. Model
-after `install-spotify.sh.tmpl` or `install-dbeaver.sh.tmpl`. Scripts with
+after `install-spotify.sh.tmpl`. Scripts with
 extra requirements (debsig-verify, fingerprint checks, codename substitution)
 keep their bespoke flow — see `install-onepassword.tmpl`,
 `install-browser-firefox-dev.tmpl`, `install-ghostty.sh.tmpl` as exemplars.
