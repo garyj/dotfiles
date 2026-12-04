@@ -41,4 +41,4 @@ jobs:
           # Optional private profile (repo variable, not committed). Empty if unset,
           # in which case the script falls back to release-summary-context.md.
           RELEASE_SUMMARY_CONTEXT: ${{ vars.RELEASE_SUMMARY_CONTEXT }}
-          # CLAUDE_MODEL: claude-opus-4-8   # default is claude-sonnet-4-6; set this for sharper (pricier) summaries
+          # CLAUDE_MODEL: claude-opus-5-5   # overrides the script's default model; set this for sharper (pricier) summaries
