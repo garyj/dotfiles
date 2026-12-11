@@ -61,7 +61,7 @@ installers:
   atuin:
     version: "18.25.1"  # renovate: datasource=github-releases depName=atuinsh/atuin
   uv:
-    version: "0.13.11"  # renovate: datasource=github-releases depName=astral-sh/uv
+    version: "0.13.13"  # renovate: datasource=github-releases depName=astral-sh/uv
   zed:
     version: "1.30.2"  # renovate: datasource=github-releases depName=zed-industries/zed
 
