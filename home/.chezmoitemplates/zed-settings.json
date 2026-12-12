@@ -124,12 +124,6 @@
     "dock": "left"
   },
   "agent": {
-    "default_model": {
-      "provider": "x_ai_subscribed",
-      "model": "grok-4.7",
-      "enable_thinking": true,
-      "effort": "medium"
-    },
     "dock": "right",
     "favorite_models": [],
     "model_parameters": []

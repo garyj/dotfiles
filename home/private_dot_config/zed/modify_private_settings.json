@@ -1,0 +1,8 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Zed writes UI changes (ssh_connections, agent model) into this file, so merge the managed keys over the live file instead of replacing it. */ -}}
+{{- $live := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $live = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $managed := includeTemplate "zed-settings.json" . | fromJson -}}
+{{- mergeOverwrite $live $managed | toPrettyJson "  " }}
