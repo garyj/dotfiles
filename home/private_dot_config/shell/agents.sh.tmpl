@@ -133,7 +133,8 @@ agyo() {
 }
 
 {{- $avPort := 9090 }}
-# AgentsView: local session viewer on {{ $avPort }} (no auto-open; browse to http://127.0.0.1:{{ $avPort }} yourself)
-alias avstart="nohup agentsview serve --no-browser --port {{ $avPort }} >/dev/null 2>&1 &"
+# AgentsView: session viewer on {{ $avPort }}, bound to this machine's Tailscale IP so only the tailnet (this
+# machine included) can reach http://<tailscale IP>:{{ $avPort }}. Falls back to 127.0.0.1 when Tailscale is down.
+alias avstart='nohup agentsview serve --no-browser --host "$(tailscale ip -4 2>/dev/null || echo 127.0.0.1)" --port {{ $avPort }} >/dev/null 2>&1 &'
 alias avstop="pkill -f 'bin/agentsview serve'"
 alias avstat="pgrep -af 'bin/agentsview serve'"
