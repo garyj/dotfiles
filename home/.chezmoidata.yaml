@@ -14,7 +14,7 @@ tools:
   anthropic_cli: "2.20.0"  # renovate: datasource=github-releases depName=anthropics/anthropic-cli
   mise: "2026.12.10"     # renovate: datasource=github-releases depName=jdx/mise
   worktrunk: "0.85.1"  # renovate: datasource=github-releases depName=max-sixty/worktrunk
-  apm: "0.42.0"        # renovate: datasource=github-releases depName=microsoft/apm
+  apm: "1.0.0"         # renovate: datasource=github-releases depName=microsoft/apm
   prek: "0.6.1"        # renovate: datasource=github-releases depName=j178/prek
   rtk: "1.4.0"        # renovate: datasource=github-releases depName=rtk-ai/rtk
   yoink: "0.3.2"       # renovate: datasource=github-releases depName=garyj/yoink
