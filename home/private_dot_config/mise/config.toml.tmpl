@@ -112,7 +112,6 @@ starship = ['{{ .tools.starship }}']  # prompt (starship/starship)
 # Floating at 'latest' is safe here: minimum_release_age bakes every release and
 # the lockfile records what resolved, so they move only on `mise upgrade`. Tools
 # needing extra packages use `with`, not uvx_args, which the lockfile rejects.
-"pipx:mcp-scan" = ['latest']
 # "pipx:mitmproxy" = ['latest'] # temporarily disable awaiting python 3.15 wheel of brotli
 "pipx:nbconvert" = ['latest']
 # Pinned, not floated: Simon Willison ships llm often and the release notes are
