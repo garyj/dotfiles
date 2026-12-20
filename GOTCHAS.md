@@ -133,8 +133,9 @@ versions did not check this. Their reviews ran, but the reviewer could see only
 the diff and could not open any file.
 
 `run_onchange_after_07_codex-system-copy.sh.tmpl` copies the pinned mise Codex
-to `/usr/local/lib/codex` as root, and `~/bin/autoreview` sets `CODEX_BIN` to
-that copy. mise still installs and pins Codex. The copy changes only when the
+to `/usr/local/lib/codex` as root, and `~/.config/shell/agents.sh` exports
+`CODEX_BIN` as that copy. `~/bin/autoreview` sets it too, but agents that follow
+the skill run its script directly and skip the wrapper. mise still installs and pins Codex. The copy changes only when the
 `coding_agents.codex` pin changes, and that `chezmoi apply` asks for sudo. Do
 not widen the autoreview sandbox to reach the mise directory: the upstream
 skill documents against it.

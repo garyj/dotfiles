@@ -104,6 +104,10 @@ cxyo() {
   _as_agent codex --dangerously-bypass-approvals-and-sandbox --enable collaboration_modes "$@"
 }
 
+# Agents following the autoreview skill run its script directly, skipping ~/bin/autoreview, so set this for every
+# shell. The review sandbox cannot run the mise Codex (GOTCHAS.md).
+[ -x /usr/local/lib/codex/bin/codex ] && export CODEX_BIN=/usr/local/lib/codex/bin/codex
+
 # Copilot CLI with yolo mode
 cpyo() {
   _agent_guard || return 1
