@@ -3,11 +3,10 @@ version: 1.0.0
 description: garyj's dotfiles
 author: Gary Jarrel
 targets:
-- agent-skills
-- claude
+  - agent-skills
+  - claude
 dependencies:
-  apm:
-  - j178/prek
+  apm: []
   mcp: []
 includes: auto
 scripts: {}
