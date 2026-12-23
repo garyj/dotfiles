@@ -37,13 +37,9 @@ for a new topic. `~/.private_alias` is machine-local and unmanaged, sourced last
 ## Coding Style
 
 - Respect existing file formatting; avoid reformatting unless you change content.
-- Use `private_` files for secrets; avoid committing real credentials.
+- This repo is public. Read secrets from 1Password with `onepasswordRead` in a template. `private_` only sets file
+  permissions, so a secret in a `private_` file is still committed in plain text.
 - Change managed application settings in the chezmoi source config, then apply them. Use the application UI only when the config cannot make the change.
-
-## Agent config security
-
-A `prek` pre-commit hook scans every staged text file for hidden Unicode (prompt-injection vectors) via `apm audit`. Run
-`prek install` once per clone to enable it; see `.pre-commit-config.yaml` for details.
 
 ## Testing Guidelines
 
@@ -57,7 +53,7 @@ The repo-root `justfile` wraps these (`just diff`, `just pc`) and shadows the ma
 `~/justfile` inside a checkout. Add repo workflows there, not to `home/justfile`, which is a different file for a
 different job.
 
-## Commit & Pull Request Guidelines
+## Commit Guidelines
 
 Work directly on `master` in this checkout. Create a worktree or branch only when the user asks for one.
 
@@ -65,10 +61,7 @@ Work directly on `master` in this checkout. Create a worktree or branch only whe
 and wait for the user to say "commit", invoke `/commit`, or otherwise confirm. The user reviews each change before it
 lands, do not assume a prior "yes" extends to later unrelated edits.
 
+Run `prek install` once per clone, or the commit hook that scans for hidden Unicode never runs.
+
 Commit messages typically start with a lowercase verb and colon (e.g., `add: ...`, `update: ...`). Keep them short and
 action-oriented.
-
-For pull requests, include:
-
-- A brief summary of what changed and why
-- Any manual verification steps you performed
