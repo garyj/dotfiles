@@ -32,7 +32,7 @@ tools:
 
 # AI coding agents, all installed via mise.
 coding_agents:
-  claude: "2.1.354"     # renovate: datasource=github-releases depName=anthropics/claude-code
+  claude: "2.1.357"     # renovate: datasource=github-releases depName=anthropics/claude-code
   codex: "0.180.0"      # renovate: datasource=github-releases depName=openai/codex
   copilot: "1.0.129"     # renovate: datasource=github-releases depName=github/copilot-cli
   opencode: "2.6.7"   # renovate: datasource=github-releases depName=anomalyco/opencode
