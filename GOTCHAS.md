@@ -139,3 +139,38 @@ the skill run its script directly and skip the wrapper. mise still installs and 
 `coding_agents.codex` pin changes, and that `chezmoi apply` asks for sudo. Do
 not widen the autoreview sandbox to reach the mise directory: the upstream
 skill documents against it.
+
+## HDMI audio freezes PipeWire and breaks dictation
+
+When Handy says "the input device did not finish opening in time", every app's
+sound is frozen too, for up to a minute. PipeWire's main thread is stuck in the
+kernel, waiting for the NVIDIA HDMI audio codec to answer. While it waits,
+`pactl info` hangs as well. Read the thread's wait point during a freeze:
+
+```bash
+cat /proc/$(pgrep -x -o pipewire)/wchan
+```
+
+`snd_hdac_bus_get_response_rirb` confirms the HDMI codec. A healthy idle
+PipeWire shows `ep_poll`.
+
+The fix disables both HDMI audio cards on this machine only, in
+`~/.config/wireplumber/main.lua.d/51-disable-hdmi-audio.lua`. The file is not
+in chezmoi. Its PCI addresses name a different card on other machines, and on
+most Intel machines `00:1f.3` is the built-in speakers and headphone jack. If
+the file is lost, recreate it, then run `systemctl --user restart wireplumber`:
+
+```lua
+table.insert(alsa_monitor.rules, {
+  matches = {
+    { { "device.name", "equals", "alsa_card.pci-0000_00_1f.3" } },
+    { { "device.name", "equals", "alsa_card.pci-0000_01_00.1" } },
+  },
+  apply_properties = {
+    ["device.disabled"] = true,
+  },
+})
+```
+
+WirePlumber 0.5 ignores Lua config files. After an upgrade past 0.4, port the
+rule to `~/.config/wireplumber/wireplumber.conf.d/`.
