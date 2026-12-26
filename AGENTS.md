@@ -4,9 +4,9 @@ Chezmoi dotfiles for personal Linux Mint (Cinnamon) desktops and x86-64 Ubuntu s
 `home/`, set by `.chezmoiroot`.
 
 A machine with `noodle` in its hostname is a desktop and gets everything. Any other machine is a server and gets only
-the files and scripts that a `!` line in `home/.chezmoiignore` names. That hostname check is the only one, so do not add
-`personal`, `headless`, OS, or architecture guards to other files. Put a server-only setting in a server-only file, such
-as `home/private_dot_config/shell/server.sh`.
+the files and scripts that a `!` line in `home/.chezmoiignore` names. Only that check decides what a machine gets, so do
+not add `personal`, `headless`, OS, or architecture guards to other files. Put a server-only setting in a server-only
+file, such as `home/private_dot_config/shell/server.sh`.
 
 Servers have no 1Password. Never add a file or script that calls `onepasswordRead` to the server list. Put a server's
 secrets in its `~/.private_alias`. [SERVER.md](SERVER.md) has the setup steps.

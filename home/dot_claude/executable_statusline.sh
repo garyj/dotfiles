@@ -9,13 +9,15 @@
 # ANATOMY OF THE FINAL OUTPUT
 #
 #   ┌── from `wt list statusline --format=claude-code` (+ our tweaks) ┐ ┌─ this script ─┐
-#   Opus 4.7 high ~/d/p/pdj master ?^ ● ○ 4% 130k │ ⏱ 12m $0.42 ($2.02/hr) +85 -12 │ 5h 73% (Sat) 7d 17% (Fri)
-#                                                 │                                │
-#                                             wt base                      session telemetry           rate limits
+#   Opus 4.7 high noodle:~/d/p/pdj master ?^ ● ○ 4% 130k │ ⏱ 12m $0.42 ($2.02/hr) +85 -12 │ 5h 73% (Sat) 7d 17% (Fri)
+#                                                        │                                │
+#                                                    wt base                      session telemetry           rate limits
 #
 # WORKTRUNK BASE (what comes before the first "│")
 #   Opus 4.7 high      Model + effort, bright yellow, moved to the front from wt's
 #                      mid-line label (we strip wt's "(1M context)" suffix)
+#   noodle:            Machine name, cyan on a desktop and pink on a server (added
+#                      by this script)
 #   ~/d/p/pdj          Tilde-compressed worktree path
 #   master             Current branch
 #   ?                  Untracked files present
@@ -129,6 +131,8 @@ GREEN=$'\033[0;32m'
 YELLOW=$'\033[01;33m'
 BYELLOW=$'\033[93m'
 RED=$'\033[01;31m'
+CYAN=$'\033[1;38;5;45m'
+PINK=$'\033[1;38;5;213m'
 RESET=$'\033[0m'
 SEP=" ${DIM}│${RESET} "    # Section separator between base, telemetry, rate limits
 
@@ -190,6 +194,14 @@ rate_color() {
 ctx_total=$(( ${ctx_input:-0} + ${ctx_cache_create:-0} + ${ctx_cache_read:-0} ))
 tok_str=$(format_tokens "$ctx_total")
 [ -n "$base" ] && [ -n "$tok_str" ] && base+=" ${DIM}${tok_str}${RESET}"
+
+# wt starts the base with a space and the path.
+host=${HOSTNAME%%.*}
+case $host in
+    *noodle*) host_color=$CYAN ;;
+    *)        host_color=$PINK ;;
+esac
+base=${base/ /" ${host_color}${host}:${RESET}"}
 
 # Model and reasoning effort move from wt's mid-line label to the front, in bright yellow.
 model=${model% (*context)}
