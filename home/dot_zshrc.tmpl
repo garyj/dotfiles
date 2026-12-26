@@ -73,6 +73,17 @@ setopt interactive_comments
 
 source $HOME/.commonrc
 
+# Claude Code snapshots this shell for its Bash tool. An alias there breaks a function of the same name
+# (`t() {...}` fails to parse), and `ls` and `cat` must be the real ones. Functions keep `! n` working.
+# AI_AGENT ends in _harness only for that snapshot, so `zsh -ic` inside a session still gets my aliases.
+if [[ "$AI_AGENT" == claude-code_*_harness ]]; then
+  for name in ${(k)aliases}; do
+    (( $+commands[$name] )) || functions[$name]="${aliases[$name]} \"\$@\""
+  done
+  unalias -a
+  unsetopt nomatch
+fi
+
 # https://blog.mattclemente.com/2020/06/26/oh-my-zsh-slow-to-load/
 timezsh() {
   shell=${1-$SHELL}
