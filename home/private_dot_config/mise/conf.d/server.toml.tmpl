@@ -9,6 +9,9 @@ minimum_release_age = "3d"
 lockfile = true
 gpg_verify = true
 
+[env]
+AGY_CLI_DISABLE_AUTO_UPDATE = "true"
+
 [tools]
 node = ['24']
 pnpm = ['latest']
@@ -24,3 +27,4 @@ starship = ['{{ .tools.starship }}']
 "packslip:github.com/max-sixty/worktrunk" = { version = '{{ .tools.worktrunk }}', workflow = "release.yaml" }
 "aqua:anthropics/claude-code" = ['{{ .coding_agents.claude }}']
 "aqua:openai/codex" = ['{{ .coding_agents.codex }}']
+"aqua:google-antigravity/antigravity-cli" = { version = '{{ .coding_agents.agy }}', symlink_bins = true }

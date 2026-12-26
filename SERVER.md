@@ -24,12 +24,13 @@ hostname must not contain `noodle`, or it gets the full desktop install. You nee
 
    Add the printed line at <https://github.com/settings/ssh/new> with the key type **Signing Key**.
 
-4. Log in to GitHub, Claude, and Codex. Each command prints a link that you can open on another machine.
+4. Log in to GitHub, Claude, Codex, and Antigravity. Each command prints a link that you can open on another machine.
 
    ```bash
    gh auth login -h github.com -p https -w -s workflow
    claude auth login
    codex login --device-auth
+   agy login --no-browser
    ```
 
 5. Put the server's secrets in `~/.private_alias`:
