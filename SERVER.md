@@ -1,7 +1,8 @@
 # Set up a server
 
 These steps give an x86-64 Ubuntu server the shell, command-line tools, and agent config from this repo. The server's
-hostname must not contain `noodle`, or it gets the full desktop install. You need `sudo` on the server.
+hostname must not contain `noodle`, or it gets the full desktop install. Run the steps as your own user, not as root.
+You need `sudo` on the server.
 
 1. Install everything:
 

@@ -31,7 +31,7 @@
 !.claude/hooks{,/**}
 !.local
 !.local/bin
-!.local/bin/claude
+!.local/bin/{claude,herdr}
 !.local/share
 !.local/share/agent-skills
 !.local/share/agent-skills/{deps-upgrade-report,worktrunk}{,/**}
