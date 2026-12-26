@@ -1,22 +1,27 @@
 # General aliases and small helpers, sourced by ~/.commonrc for bash and zsh.
 
 alias g=git
-# Bare h opens the session named by the nearest .herdr-session up to $HOME (an empty file uses its directory's name); h with arguments is plain herdr.
+# Prints the session named by the nearest .herdr-session up to $HOME (an empty file uses its directory's name).
+_herdr_session() {
+  local dir=$PWD name=
+  while :; do
+    if [ -f "$dir/.herdr-session" ]; then
+      read -r name <"$dir/.herdr-session"
+      printf '%s\n' "${name:-${dir##*/}}"
+      return
+    fi
+    { [ "$dir" = "$HOME" ] || [ -z "$dir" ]; } && return
+    dir=${dir%/*}
+  done
+}
+# Bare h opens this directory's session; h with arguments is plain herdr.
 h() {
-  local dir=$PWD name= panes here ws
+  local name panes here ws
   if [ $# -gt 0 ]; then
     herdr "$@"
     return
   fi
-  while :; do
-    if [ -f "$dir/.herdr-session" ]; then
-      read -r name <"$dir/.herdr-session"
-      [ -n "$name" ] || name=${dir##*/}
-      break
-    fi
-    { [ "$dir" = "$HOME" ] || [ -z "$dir" ]; } && break
-    dir=${dir%/*}
-  done
+  name=$(_herdr_session)
   if [ -n "$name" ]; then
     # Attaching to a running session ignores $PWD, so land on a workspace here first.
     if panes=$(herdr --session "$name" pane list 2>/dev/null); then
@@ -32,6 +37,12 @@ h() {
   else
     herdr
   fi
+}
+# hp opens this directory's session on paccom.
+hp() {
+  local name
+  name=$(_herdr_session)
+  herdr --remote garyj@paccom --session "${name:-default}"
 }
 if [ -n "$ZSH_VERSION" ]; then
   compdef h=herdr
