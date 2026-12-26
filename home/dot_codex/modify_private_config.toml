@@ -1,0 +1,11 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Edits the text, because fromToml and toToml would drop the comments and reorder the file. */ -}}
+{{- $line := `status_line = ["model-with-reasoning", "hostname", "current-dir", "model", "project-name", "git-branch", "context-remaining", "context-used"]` -}}
+{{- $config := .chezmoi.stdin -}}
+{{- if regexMatch `(?m)^status_line = \[` $config -}}
+{{-   regexReplaceAllLiteral `(?ms)^status_line = \[.*?\]` $config $line -}}
+{{- else if regexMatch `(?m)^\[tui\]$` $config -}}
+{{-   regexReplaceAllLiteral `(?m)^\[tui\]$` $config (printf "[tui]\n%s" $line) -}}
+{{- else -}}
+{{-   printf "%s\n[tui]\n%s\n" $config $line -}}
+{{- end -}}

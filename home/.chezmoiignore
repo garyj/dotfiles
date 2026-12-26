@@ -29,6 +29,8 @@
 !.claude
 !.claude/{settings.json,statusline.sh}
 !.claude/hooks{,/**}
+!.codex{,/config.toml}
+!.gemini{,/antigravity-cli{,/settings.json}}
 !.local
 !.local/bin
 !.local/bin/{claude,herdr}

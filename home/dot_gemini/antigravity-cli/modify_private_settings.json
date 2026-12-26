@@ -1,0 +1,7 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $settings := .chezmoi.stdin | default "{}" -}}
+{{- $jsonc := parseJsonc $settings -}}
+{{- if ne (dig "statusLine" "command" "" (fromJsonc $settings)) "~/.claude/statusline.sh" -}}
+{{-   $jsonc = addValueAtPathJsonc "/statusLine" (dict "type" "command" "command" "~/.claude/statusline.sh") $jsonc -}}
+{{- end -}}
+{{- $jsonc -}}
