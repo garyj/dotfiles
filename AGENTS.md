@@ -1,8 +1,15 @@
 # Repository Guidelines
 
-Chezmoi dotfiles for personal Linux Mint (Cinnamon) desktops. The source directory is `home/`, set by `.chezmoiroot`.
-There is no machine-type detection: every file and script applies to every machine, so do not add `personal`,
-`headless`, OS, or architecture guards.
+Chezmoi dotfiles for personal Linux Mint (Cinnamon) desktops and x86-64 Ubuntu servers. The source directory is
+`home/`, set by `.chezmoiroot`.
+
+A machine with `noodle` in its hostname is a desktop and gets everything. Any other machine is a server and gets only
+the files and scripts that a `!` line in `home/.chezmoiignore` names. That hostname check is the only one, so do not add
+`personal`, `headless`, OS, or architecture guards to other files. Put a server-only setting in a server-only file, such
+as `home/private_dot_config/shell/server.sh`.
+
+Servers have no 1Password. Never add a file or script that calls `onepasswordRead` to the server list. Put a server's
+secrets in its `~/.private_alias`. [SERVER.md](SERVER.md) has the setup steps.
 
 Hard-won machine and tooling findings live in [GOTCHAS.md](GOTCHAS.md). Read it before debugging desktop,
 terminal, or Docker networking behaviour; several causes there are already diagnosed and expensive to re-derive.
@@ -16,7 +23,8 @@ terminal, or Docker networking behaviour; several causes there are already diagn
 
 CLI tools are managed by **mise** (`home/private_dot_config/mise/config.toml.tmpl`); system packages, daemons, and GUI
 apps stay on **apt**. Pinned versions are centralized in `home/.chezmoidata.yaml`, where `# renovate:` annotations let
-Renovate open version-bump PRs. Invoke the `manage-dependencies` skill before adding, pinning, or removing one.
+Renovate open version-bump PRs. Invoke the `manage-dependencies` skill before adding, pinning, or removing one. Servers
+have their own short tool list, `home/private_dot_config/mise/conf.d/server.toml.tmpl`.
 
 ## Agent config
 

@@ -7,6 +7,7 @@ set -euo pipefail
 # that define the tool set re-triggers the install whenever the tool list or a
 # pinned version changes.
 # config: {{ include "private_dot_config/mise/config.toml.tmpl" | sha256sum }}
+# server: {{ include "private_dot_config/mise/conf.d/server.toml.tmpl" | sha256sum }}
 # pins:   {{ include ".chezmoidata.yaml" | sha256sum }}
 
 # Pinned pypi/npm tools install under a path derived from their mise.lock

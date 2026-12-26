@@ -1,0 +1,26 @@
+# The tools a server gets. ../config.toml.tmpl is the desktop list and explains these settings.
+[settings]
+disable_tools = ['python']
+disable_backends = ["asdf", "ubi", "vfox", "dotnet"]
+experimental = true
+not_found_auto_install = false
+idiomatic_version_file_enable_tools = []
+minimum_release_age = "3d"
+lockfile = true
+gpg_verify = true
+
+[tools]
+node = ['24']
+pnpm = ['latest']
+just = ['latest']
+usage = ['latest']  # required for mise shell completions
+eza = ['latest']
+fd = ['latest']
+fzf = ['latest']
+gh = ['latest']
+prek = ['{{ .tools.prek }}']
+starship = ['{{ .tools.starship }}']
+"aqua:herdrdev/herdr" = ['{{ .tools.herdr }}']
+"packslip:github.com/max-sixty/worktrunk" = { version = '{{ .tools.worktrunk }}', workflow = "release.yaml" }
+"aqua:anthropics/claude-code" = ['{{ .coding_agents.claude }}']
+"aqua:openai/codex" = ['{{ .coding_agents.codex }}']

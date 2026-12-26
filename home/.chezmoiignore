@@ -1,3 +1,47 @@
+{{- if contains "noodle" .chezmoi.hostname }}
+.chezmoiscripts/linux/server/**
+.config/atuin-server{,/**}
+.config/mise/conf.d{,/**}
+.config/shell/server.sh
+{{- else }}
+{{- /* A server gets only what a `!` line names. */}}
+**
+
+!.zshrc
+!.commonrc
+!.profile
+!.inputrc
+!.oh-my-zsh
+!.oh-my-zsh/{oh-my-zsh.sh,completions,custom,lib,plugins,themes,tools}{,/**}
+
+!.config
+!.config/starship.toml
+!.config/atuin-server{,/**}
+!.config/git{,/**}
+!.config/herdr{,/**}
+!.config/mise
+!.config/mise/conf.d{,/**}
+!.config/shell
+!.config/shell/{agents,aliases,server}.sh
+!.config/worktrunk{,/**}
+
+!.agents
+!.claude
+!.claude/settings.json
+!.claude/hooks{,/**}
+!.local
+!.local/bin
+!.local/bin/claude
+!.local/share
+!.local/share/agent-skills
+!.local/share/agent-skills/{deps-upgrade-report,worktrunk}{,/**}
+!.local/share/deps-upgrade-report
+
+!.chezmoiscripts/linux/server/**
+!.chezmoiscripts/linux/personal/install-{mise,uv-python.sh}
+!.chezmoiscripts/linux/{03_chsh,05_create_dirs,05_mise-install,20_install-atuin,40_agents-install}.sh
+{{- end }}
+
 {{- if not (has .chezmoi.hostname .backup.enabled_hosts) }}
 {{- /* Not a backup host (see backup.enabled_hosts in .chezmoidata/backup.yaml).
        The restic binary itself stays installed, so this machine can still restore from another
