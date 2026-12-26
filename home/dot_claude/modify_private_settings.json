@@ -4,6 +4,9 @@
 {{- if not (hasKey (fromJsonc $settings) "hooks") -}}
 {{-   $jsonc = addValueAtPathJsonc "/hooks" dict $jsonc -}}
 {{- end -}}
+{{- if ne (dig "statusLine" "command" "" (fromJsonc $settings)) "~/.claude/statusline.sh" -}}
+{{-   $jsonc = addValueAtPathJsonc "/statusLine" (dict "type" "command" "command" "~/.claude/statusline.sh") $jsonc -}}
+{{- end -}}
 {{- $jsonc
     | addValueAtPathJsonc "/hooks/PermissionRequest" (list (dict "matcher" "Bash" "hooks" (list (dict "type" "command" "command" (joinPath .chezmoi.homeDir ".claude/hooks/deny-bash-prompt.sh")))))
     -}}

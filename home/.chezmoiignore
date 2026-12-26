@@ -27,7 +27,7 @@
 
 !.agents
 !.claude
-!.claude/settings.json
+!.claude/{settings.json,statusline.sh}
 !.claude/hooks{,/**}
 !.local
 !.local/bin
