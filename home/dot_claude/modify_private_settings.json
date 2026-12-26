@@ -1,0 +1,4 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- .chezmoi.stdin | default "{}" | parseJsonc
+    | addValueAtPathJsonc "/hooks/PermissionRequest" (list (dict "matcher" "Bash" "hooks" (list (dict "type" "command" "command" (joinPath .chezmoi.homeDir ".claude/hooks/deny-bash-prompt.sh")))))
+    -}}
