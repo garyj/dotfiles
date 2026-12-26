@@ -402,6 +402,10 @@ if is_cinnamon; then
   gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom46/ command 'bringme.sh podman-desktop.podman-desktop "flatpak run io.podman_desktop.PodmanDesktop"'
   gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom46/ name 'Bring Podman Desktop'
 
+  gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom47/ binding "['<Super>BackSpace']"
+  gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom47/ command 'bringme.sh grok-bot.grok-bot grok-bot'
+  gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom47/ name 'Bring Grok Bot'
+
   gsettings set org.cinnamon.desktop.keybindings.media-keys calculator "['<Super>c']"
   gsettings set org.cinnamon.desktop.keybindings.media-keys home "['<Super>e']"
   gsettings set org.cinnamon.desktop.keybindings.media-keys screenshot-clip "[]"
@@ -453,6 +457,7 @@ if is_cinnamon; then
   'custom44',\
   'custom45',\
   'custom46',\
+  'custom47',\
   '__dummy__'\
   ]"
 
