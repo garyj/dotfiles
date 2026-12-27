@@ -66,7 +66,7 @@ input=$(cat)
 # Handles everything before the first "│" separator. If wt fails or isn't on
 # PATH, $base is empty — the widget sections still render below.
 #
-# Two strips on the base, both via sed:
+# Three strips on the base, all via sed:
 #
 #  1. wt's trailing " (1M context)" / " (200K context)" model-label suffix.
 #     It's static info (the model's max window); we'd rather spend that width
@@ -80,11 +80,17 @@ input=$(cat)
 #     ×/% immediately before "(…)", which can't hit the context gauge ("🌕 37%",
 #     no parens).
 #
-# Both regexes tolerate the ANSI color codes wt wraps around these segments.
+#  3. wt's dev-server link when it is ":8000". Several projects default to that
+#     port and wt only checks that something answers, so the link can open the
+#     wrong project. Worktree links have their own ports and stay. wt has no
+#     user setting for this.
+#
+# The regexes tolerate the ANSI color codes wt wraps around these segments.
 base=$(printf '%s' "$input" \
     | wt list statusline --format=claude-code 2>/dev/null \
     | sed -E -e 's/ \([^)]*context\)//' \
-             -e 's/ +(\x1b\[[0-9;]*m)*[0-9.]+(×|%)\([^)]*\)(\x1b\[[0-9;]*m)*//')
+             -e 's/ +(\x1b\[[0-9;]*m)*[0-9.]+(×|%)\([^)]*\)(\x1b\[[0-9;]*m)*//' \
+             -e 's/ +(\x1b\[[0-9;]*m)*\x1b\]8;;[^\x1b]*\x1b\\:8000\x1b\]8;;\x1b\\(\x1b\[[0-9;]*m)*//')
 
 # ─── Extract all augmented fields in one jq call ────────────────────────────
 # One value per line, consumed by `readarray` so empty elements are preserved
