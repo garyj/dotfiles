@@ -17,7 +17,7 @@ tools:
   apm: "1.0.1"         # renovate: datasource=github-releases depName=microsoft/apm
   prek: "0.6.2"        # renovate: datasource=github-releases depName=j178/prek
   rtk: "1.4.0"        # renovate: datasource=github-releases depName=rtk-ai/rtk
-  yoink: "0.3.2"       # renovate: datasource=github-releases depName=garyj/yoink
+  yoink: "0.4.0"       # renovate: datasource=github-releases depName=garyj/yoink
   herdr: "0.9.5"       # renovate: datasource=github-releases depName=herdrdev/herdr
   starship: "1.28.1"   # renovate: datasource=github-releases depName=starship/starship
   entireio_cli: "0.14.1"  # renovate: datasource=github-releases depName=entireio/cli
